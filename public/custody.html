@@ -29,6 +29,7 @@
   <style>
     /* Page-local styles for /custody; everything else comes from styles.css */
     .oc-hero-cards { margin: 0 auto 2.5rem; text-align: left; }
+    .oc4{grid-template-columns:repeat(4,1fr)} @media (max-width:1024px){.oc4{grid-template-columns:repeat(2,1fr)}} @media (max-width:640px){.oc4{grid-template-columns:1fr}}
     .oc3{grid-template-columns:repeat(3,1fr)} .oc3 .cx-card:last-child:nth-child(odd){grid-column:auto} @media (max-width:900px){.oc3{grid-template-columns:1fr}}
     .oc-hero-cards .cx-card p { color: var(--text-muted); font-size: 0.9375rem; line-height: 1.6; }
     .oc-hero-cards .cx-card-head { margin-bottom: 0.75rem; }
@@ -70,7 +71,7 @@
     .oc-table td { color: var(--text-muted); }
     .oc-table td:first-child { color: var(--text); font-weight: 600; }
     .oc-no { color: var(--green) !important; font-weight: 600; white-space: nowrap; }
-    .oc-lim { color: var(--yellow) !important; font-weight: 600; }
+    .oc-lim { color: #8ff0b8 !important; font-weight: 600; }
     .oc-yes { color: var(--orange) !important; font-weight: 600; }
     .oc-prose { max-width: 760px; margin: 0 auto; }
     .oc-prose p { color: var(--text-muted); line-height: 1.7; margin-bottom: 1rem; font-size: 1rem; }
@@ -178,8 +179,8 @@
           <p>Every move needs the agent's ML-DSA-65 signature, the scheme NIST standardised for the post-quantum era.</p>
         </div>
         <div class="cx-card glass-card fade-in" style="--accent: #ff6b35;">
-          <div class="cx-card-head"><h4>An attacker has to break both</h4><span class="cx-kind">Agent + policy engine</span></div>
-          <p>Neither the agent nor the policy engine can move the money alone. A fooled agent gets only what your policy allows.</p>
+          <div class="cx-card-head"><h4>Policy engine in an attested TEE</h4><span class="cx-kind">Intel TDX &middot; NEAR MPC</span></div>
+          <p>OutLayer's policy engine runs in an Intel TDX enclave, and only builds approved on chain get its key from the NEAR MPC network. No one at OutLayer holds it.</p>
         </div>
         <div class="cx-card glass-card fade-in" style="--accent: #fbbf24;">
           <div class="cx-card-head"><h4>The agent's key is not the wallet's key</h4><span class="cx-kind">One signature of two</span></div>
@@ -249,8 +250,38 @@
     </div>
   </section>
 
+  <!-- ==================== THE POLICY ENGINE ==================== -->
+  <section class="section" id="engine">
+    <div class="container">
+      <div class="section-header fade-in">
+        <span class="section-tag">The Policy Engine</span>
+        <h2>Attested Hardware.<br><span class="gradient-text">A Key No One Holds.</span></h2>
+        <p class="section-subtitle">The second signature comes from OutLayer's policy engine. Here is why you can rely on it.</p>
+      </div>
+
+      <div class="features-grid oc4">
+        <div class="feature-card glass-card fade-in">
+          <h4>Runs in a TEE</h4>
+          <p>The policy engine runs inside an Intel TDX enclave: hardware that isolates its memory from the server it runs on.</p>
+        </div>
+        <div class="feature-card glass-card fade-in">
+          <h4>Attested, approved on chain</h4>
+          <p>Every enclave proves the exact code it runs with an Intel TDX attestation, and only builds approved on chain are let in.</p>
+        </div>
+        <div class="feature-card glass-card fade-in">
+          <h4>Its key comes from NEAR MPC</h4>
+          <p>The engine's signing key is derived by the NEAR MPC network and released only to an approved enclave. No one at OutLayer holds it.</p>
+        </div>
+        <div class="feature-card glass-card fade-in">
+          <h4>Open source</h4>
+          <p>The enclave code is open source and its builds are reproducible: anyone can check what runs.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
   <!-- ==================== YOUR RULES ==================== -->
-  <section class="section" id="rules">
+  <section class="section section-dark" id="rules">
     <div class="container">
       <div class="section-header fade-in">
         <span class="section-tag">Your Rules</span>
@@ -290,7 +321,7 @@
   </section>
 
   <!-- ==================== WHAT A BREAK-IN REACHES ==================== -->
-  <section class="section section-dark" id="break-ins">
+  <section class="section" id="break-ins">
     <div class="container">
       <div class="section-header fade-in">
         <span class="section-tag">If Something Is Broken Into</span>
@@ -307,9 +338,9 @@
             <tr><td data-l="Broken into">A fooled agent, or a stolen agent key</td><td data-l="Can money leave?" class="oc-lim">Only what your policy allows</td></tr>
             <tr><td data-l="Broken into">OutLayer's policy engine, on its own</td><td data-l="Can money leave?" class="oc-no">No</td></tr>
             <tr><td data-l="Broken into">OutLayer's servers</td><td data-l="Can money leave?" class="oc-no">No</td></tr>
+            <tr><td data-l="Broken into">The NEAR MPC network</td><td data-l="Can money leave?" class="oc-no">No</td></tr>
             <tr><td data-l="Broken into">Your owner key, with the policy locked</td><td data-l="Can money leave?" class="oc-lim">Only what your policy allows</td></tr>
-            <tr><td data-l="Broken into">Your owner key, with no lock</td><td data-l="Can money leave?" class="oc-yes">Yes: lock your policy</td></tr>
-            <tr><td data-l="Broken into">The agent and the policy engine, both</td><td data-l="Can money leave?" class="oc-yes">Yes</td></tr>
+            <tr><td data-l="Broken into">Your owner key, with no lock</td><td data-l="Can money leave?" class="oc-lim">Lock your policy: then only what it allows</td></tr>
           </tbody>
         </table>
       </div>
@@ -317,7 +348,7 @@
   </section>
 
   <!-- ==================== POST-QUANTUM ==================== -->
-  <section class="section" id="post-quantum">
+  <section class="section section-dark" id="post-quantum">
     <div class="container">
       <div class="section-header fade-in">
         <span class="section-tag">Post-Quantum</span>
@@ -332,7 +363,7 @@
   </section>
 
   <!-- ==================== LEAVING ==================== -->
-  <section class="section section-dark" id="exit">
+  <section class="section" id="exit">
     <div class="container">
       <div class="section-header fade-in">
         <span class="section-tag">Leaving</span>
@@ -343,7 +374,7 @@
   </section>
 
   <!-- ==================== START ==================== -->
-  <section class="section" id="start">
+  <section class="section section-dark" id="start">
     <div class="container">
       <div class="section-header fade-in">
         <span class="section-tag">Start</span>
@@ -376,7 +407,7 @@
   </section>
 
   <!-- ==================== THREAT MODEL ==================== -->
-  <section class="section section-dark" id="threat-model">
+  <section class="section" id="threat-model">
     <div class="container">
       <div class="section-header fade-in">
         <span class="section-tag">Threat Model</span>

@@ -181,21 +181,13 @@
           <p class="cx-does">Every move needs the agent's ML-DSA-65 signature, the scheme NIST standardised for the post-quantum era.</p>
         </div>
         <div class="cx-card glass-card fade-in" style="--accent: #ff6b35;">
-          <div class="cx-card-head"><h4>An attacker has to break both</h4><span class="cx-kind">Agent + policy engine</span></div>
-          <p class="cx-does">Neither the agent nor the policy engine can move the money alone. A fooled agent gets only what your policy allows.</p>
+          <div class="cx-card-head"><h4>Policy engine in an attested TEE</h4><span class="cx-kind">Intel TDX &middot; NEAR MPC</span></div>
+          <p class="cx-does">OutLayer's policy engine runs in an Intel TDX enclave, and only builds approved on chain get its key from the NEAR MPC network. No one at OutLayer holds it.</p>
         </div>
         <div class="cx-card glass-card fade-in" style="--accent: #fbbf24;">
           <div class="cx-card-head"><h4>The agent's key is not the wallet's key</h4><span class="cx-kind">One signature of two</span></div>
           <p class="cx-does">On its own it can't move a cent. Leaked? Freeze with one transaction and move the funds to a new agent.</p>
         </div>
-      </div>
-
-      <div class="skill-url-block fade-in" style="max-width: 760px; margin: 2.5rem auto 0;">
-        <div class="skill-url-inner">
-          <code class="skill-url-text">https://skills.outlayer.ai/agent-custody/references/on-chain-custody.md</code>
-          <button class="skill-url-copy" onclick="navigator.clipboard.writeText('https://skills.outlayer.ai/agent-custody/references/on-chain-custody.md').then(()=>{this.textContent='Copied';setTimeout(()=>this.textContent='Copy',2000)})">Copy</button>
-        </div>
-        <p class="skill-url-hint">Give this skill to your agent: Claude, Cursor or your own</p>
       </div>
 
       <div class="cta-buttons fade-in" style="justify-content: center; margin-top: 2.5rem;">
