@@ -170,8 +170,54 @@
     </div>
   </section>
 
+  <!-- ==================== APPROVE ==================== -->
+  <section class="section" id="approve">
+    <div class="container">
+      <div class="section-header fade-in">
+        <span class="section-tag">You Stay in the Loop</span>
+        <h2>It Shows You First.<br><span class="gradient-text">Your Yes Sends It.</span></h2>
+        <p class="section-subtitle">For the actions you choose, the agent prepares the exact email, payment or pull request and waits. Nothing goes out until you approve it.</p>
+      </div>
+
+      <div class="sc-layout">
+        <div class="sc-text fade-in">
+          <p><strong>You see exactly what goes out.</strong> The email, the payment, the pull request itself &mdash; not the agent's summary of it.</p>
+          <p><strong>You see who prepared it.</strong> The agent's name, the hash of its program and the Intel TDX attestation of the run that prepared it.</p>
+          <p><strong>Your yes carries it out.</strong> One message your wallet signs &mdash; no transaction, no fee for you. The agent's run then does that one action and nothing else.</p>
+          <p><strong>You choose what waits.</strong> In your rules: Gmail sends, GitHub pull requests and commits, Mercury payments. Everything else runs inside your limits as before.</p>
+          <p><strong>You hear when something is waiting.</strong> By webhook or through the API.</p>
+          <p>The agent can also ask you for something it needs &mdash; an answer, a document &mdash; and carry on once you reply.</p>
+        </div>
+
+        <div class="cx-approve glass-card fade-in" aria-label="Illustration of an approval waiting in your inbox">
+          <div class="cx-approve-head">
+            <span class="cx-approve-badge">Waiting for you</span>
+            <span class="cx-approve-src">Mercury &middot; pay invoice</span>
+          </div>
+          <h4>Pay invoice INV-0142</h4>
+          <dl class="cx-approve-rows">
+            <div><dt>To</dt><dd>Northwind Design LLC</dd></div>
+            <div><dt>Amount</dt><dd>$180.00</dd></div>
+            <div><dt>From</dt><dd>Operating &bull;&bull;&bull;&bull;4821</dd></div>
+            <div><dt>Memo</dt><dd>October logo work</dd></div>
+          </dl>
+          <div class="cx-approve-proof">
+            <span><span class="check-mark">&#x2713;</span> Prepared by <strong>bookkeeper-agent</strong></span>
+            <span>Program <code>sha256 9f3c&hellip;e21a</code></span>
+            <span><span class="check-mark">&#x2713;</span> Intel TDX attestation verified</span>
+          </div>
+          <div class="cx-approve-actions">
+            <span class="btn btn-primary">Approve and pay</span>
+            <span class="btn btn-glass">Reject</span>
+          </div>
+        </div>
+      </div>
+      <p class="cx-chat-note fade-in">Illustration of an approval in your inbox at app.outlayer.ai.</p>
+    </div>
+  </section>
+
   <!-- ==================== CAN / CAN'T ==================== -->
-  <section class="section" id="accounts">
+  <section class="section section-dark" id="accounts">
     <div class="container">
       <div class="section-header fade-in">
         <span class="section-tag">What You Can Hand Over</span>
@@ -184,16 +230,16 @@
           <div class="cx-card-head"><h4>Your bank</h4><span class="cx-kind">Mercury business account</span></div>
           <p class="cx-can"><span class="check-mark">&#x2713;</span> Pays approved vendors, sends invoices, reads the ledger</p>
           <p class="cx-cant"><span class="x-mark">&#x2715;</span> Can't pay anyone else, or go over your per-payment and monthly limits</p>
-          <p class="cx-card-note">Your bank's own approvals still apply on top.</p>
+          <p class="cx-card-note">Payments you choose wait for your approval. Your bank's own approvals still apply on top.</p>
         </div>
         <div class="cx-card glass-card fade-in" style="--accent: #ff6b35;">
           <div class="cx-card-head"><h4>Your email</h4><span class="cx-kind">Gmail</span></div>
-          <p class="cx-can"><span class="check-mark">&#x2713;</span> Sends email from your own address</p>
+          <p class="cx-can"><span class="check-mark">&#x2713;</span> Sends email from your own address &mdash; or shows it to you first</p>
           <p class="cx-cant"><span class="x-mark">&#x2715;</span> Can't write to anyone you didn't allow &mdash; and can't read a single message in your inbox</p>
         </div>
         <div class="cx-card glass-card fade-in" style="--accent: #38bdf8;">
           <div class="cx-card-head"><h4>Your code</h4><span class="cx-kind">GitHub</span></div>
-          <p class="cx-can"><span class="check-mark">&#x2713;</span> Opens issues and pull requests, signed as written by an AI</p>
+          <p class="cx-can"><span class="check-mark">&#x2713;</span> Opens issues and pull requests, signed as written by an AI &mdash; or shows them to you first</p>
           <p class="cx-cant"><span class="x-mark">&#x2715;</span> Can't touch your main branch or merge anything unless you said so</p>
         </div>
         <div class="cx-card glass-card fade-in" style="--accent: #00ff88;">
@@ -217,7 +263,7 @@
   </section>
 
   <!-- ==================== WON'T VS CAN'T ==================== -->
-  <section class="section section-dark" id="compare">
+  <section class="section" id="compare">
     <div class="container">
       <div class="section-header fade-in">
         <span class="section-tag">The Difference</span>
@@ -242,7 +288,7 @@
             <li><span class="check-mark">&#x2713;</span> It never sees a key</li>
             <li><span class="check-mark">&#x2713;</span> It can do only what your rules allow</li>
             <li><span class="check-mark">&#x2713;</span> Its limits are enforced outside the AI</li>
-            <li><span class="check-mark">&#x2713;</span> Every run is verifiable &mdash; nothing to take on trust</li>
+            <li><span class="check-mark">&#x2713;</span> What matters waits for your yes, and every run is verifiable</li>
           </ul>
         </div>
       </div>
@@ -250,7 +296,7 @@
   </section>
 
   <!-- ==================== BUILDERS ==================== -->
-  <section class="section" id="builders">
+  <section class="section section-dark" id="builders">
     <div class="container">
       <div class="section-header fade-in">
         <span class="section-tag">For Builders</span>

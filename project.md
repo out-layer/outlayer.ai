@@ -125,6 +125,7 @@ Landing for people arriving from the connectors announcement: what an agent can 
 | Hero           | "Your AI agent acts. You set the limits." — CTA to app.outlayer.ai/connectors |
 | Demo           | Animated chat (inline script): an agent told to break a $15 limit; the refusals are the Hyperliquid connector's own error strings |
 | How It Works   | 3 steps: you set rules → agent asks → enclave decides                        |
+| You Stay in the Loop | Owner approval: the agent prepares the exact action and waits; mockup of an approval card (Mercury invoice, agent name, program hash, TDX attestation); which connectors confirm; webhook/API; input requests |
 | Connectors     | Hyperliquid, Polymarket, Gmail, GitHub, Mercury — "can do" / "you control"  |
 | Why You Can Let It | Keys never with the agent; limits outside the prompt; attestation; pay per call |
 | For Builders   | Skill URL (skills.outlayer.ai/outlayer/SKILL.md), 3-step start, docs, Telegram |
