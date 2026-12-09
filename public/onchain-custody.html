@@ -6,11 +6,11 @@
   <title>Post-quantum on-chain custody for AI agents — OutLayer</title>
   <meta name="description" content="Your agent signs with post-quantum keys, but not the wallet's keys. The money moves only when the agent and OutLayer's policy engine sign together: an attacker has to break both.">
   <link rel="icon" type="image/png" href="outlayer.png">
-  <link rel="canonical" href="https://outlayer.ai/custody">
+  <link rel="canonical" href="https://outlayer.ai/onchain-custody">
   <link rel="apple-touch-icon" href="/outlayer.png">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="OutLayer">
-  <meta property="og:url" content="https://outlayer.ai/custody">
+  <meta property="og:url" content="https://outlayer.ai/onchain-custody">
   <meta property="og:title" content="Post-quantum on-chain custody for AI agents — OutLayer">
   <meta property="og:description" content="Your agent signs with post-quantum keys, but not the wallet's keys. The money moves only when the agent and OutLayer's policy engine sign together: an attacker has to break both.">
   <meta property="og:image" content="https://outlayer.ai/og-image.png">
@@ -27,7 +27,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css">
   <style>
-    /* Page-local styles for /custody; everything else comes from styles.css */
+    /* Page-local styles for /onchain-custody; everything else comes from styles.css */
     .oc-hero-cards { margin: 0 auto 2.5rem; text-align: left; }
     .oc4{grid-template-columns:repeat(4,1fr)} @media (max-width:1024px){.oc4{grid-template-columns:repeat(2,1fr)}} @media (max-width:640px){.oc4{grid-template-columns:1fr}}
     .oc3{grid-template-columns:repeat(3,1fr)} .oc3 .cx-card:last-child:nth-child(odd){grid-column:auto} @media (max-width:900px){.oc3{grid-template-columns:1fr}}
@@ -138,7 +138,7 @@
       </a>
       <div class="nav-links">
         <a href="https://app.outlayer.ai" target="_blank" rel="noopener">Dashboard</a>
-        <a href="/custody" class="active">Custody</a>
+        <a href="/onchain-custody" class="active">Custody</a>
         <a href="/platform">Platform</a>
         <a href="/products">Products</a>
         <a href="/intents">Intents</a>
@@ -402,24 +402,6 @@
           <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
         </a>
         <a href="https://skills.outlayer.ai/agent-custody/references/on-chain-custody.md" target="_blank" rel="noopener" class="btn btn-glass btn-lg">Open the skill</a>
-      </div>
-    </div>
-  </section>
-
-  <!-- ==================== THREAT MODEL ==================== -->
-  <section class="section" id="threat-model">
-    <div class="container">
-      <div class="section-header fade-in">
-        <span class="section-tag">Threat Model</span>
-        <h2>Every Failure,<br><span class="gradient-text">Written Down.</span></h2>
-        <p class="section-subtitle">What each failure reaches, what it costs an attacker, and what you can do about it. The threat model and the design are public.</p>
-      </div>
-
-      <div class="oc-prose fade-in">
-        <div class="oc-links">
-          <a href="https://github.com/out-layer/outlayer/blob/main/docs/ON_CHAIN_CUSTODY_THREAT_MODEL.md" target="_blank" rel="noopener" class="btn btn-glass">Read the threat model</a>
-          <a href="https://github.com/out-layer/outlayer/blob/main/docs/ON_CHAIN_CUSTODY_DESIGN.md" target="_blank" rel="noopener" class="btn btn-glass">Read the design</a>
-        </div>
       </div>
     </div>
   </section>

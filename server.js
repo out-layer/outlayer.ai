@@ -64,8 +64,8 @@ app.get('/connectors', (req, res) => {
   serveHtml(path.join(__dirname, 'public', 'connectors.html'), res);
 });
 
-app.get('/custody', (req, res) => {
-  serveHtml(path.join(__dirname, 'public', 'custody.html'), res);
+app.get('/onchain-custody', (req, res) => {
+  serveHtml(path.join(__dirname, 'public', 'onchain-custody.html'), res);
 });
 
 app.get('/symbol', (req, res) => {
