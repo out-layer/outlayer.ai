@@ -294,21 +294,20 @@
     <div class="container">
       <div class="section-header fade-in">
         <span class="section-tag">Agent Custody</span>
-        <h2>Your Rules.<br><span class="gradient-text">Keys That Can't Be Lost.</span></h2>
-        <p class="section-subtitle">You set the policy. The agent spends within your rules. Private keys live inside the TEE and are re-derived on every operation &mdash; the agent never holds them and can never lose them.</p>
+        <h2>Your Agent Spends What You Allow.<br><span class="gradient-text">It Takes Two Keys to Move a Coin.</span></h2>
+        <p class="section-subtitle">The agent's money sits in a wallet contract on NEAR. Every move needs two signatures: the agent's own post-quantum key, and OutLayer's policy engine, which signs only what your rules allow. Neither can move the money alone.</p>
       </div>
 
       <div class="sc-layout fade-in">
         <div class="sc-text">
-          <h3 style="font-size: 1.375rem; font-weight: 800; margin-bottom: 1rem;">One Wallet, Every Chain</h3>
+          <h3 style="font-size: 1.375rem; font-weight: 800; margin-bottom: 1rem;">Two Signatures, Checked On Chain</h3>
           <p>
-            Keys are derived inside the enclave from a root secret issued by the NEAR MPC network.
-            The same wallet ID always produces the same addresses on NEAR, every EVM chain, and Solana.
-            Stateless and deterministic &mdash; the TEE re-derives keys on every operation.
+            The agent asks for a payment. The policy engine checks it against your rules and signs only if they allow it.
+            The agent checks the request and signs last. The wallet contract executes the move only with both signatures.
           </p>
           <p>
-            The agent never touches private keys. It asks the enclave for a signature,
-            and the enclave signs <strong>after evaluating policy</strong>.
+            A fooled agent, a prompt injection or a stolen agent key reaches <strong>what your policy allows, no more</strong>.
+            The policy engine alone moves nothing.
           </p>
         </div>
         <div class="sc-code">
@@ -317,88 +316,67 @@
               <span class="code-dot" style="background:#ff5f57"></span>
               <span class="code-dot" style="background:#febc2e"></span>
               <span class="code-dot" style="background:#28c840"></span>
-              <span class="code-title">agent_wallet.rs</span>
+              <span class="code-title">agent.ts</span>
             </div>
-            <pre><code><span class="code-comment">// Get derived address on any chain</span>
-<span class="code-keyword">let</span> near_addr = wallet::<span class="code-fn">get_address</span>(<span class="code-string">"near"</span>)?;
-<span class="code-keyword">let</span> eth_addr  = wallet::<span class="code-fn">get_address</span>(<span class="code-string">"ethereum"</span>)?;
+            <pre><code><span class="code-keyword">import</span> { WalletContract } <span class="code-keyword">from</span> <span class="code-string">'@outlayer/sdk'</span>;
 
-<span class="code-comment">// Transfer tokens</span>
-wallet::<span class="code-fn">transfer</span>(<span class="code-string">"near"</span>, <span class="code-string">"bob.near"</span>, amount)?;
+<span class="code-comment">// The agent's own ML-DSA-65 key, kept by the agent</span>
+<span class="code-keyword">const</span> wallet = <span class="code-keyword">new</span> <span class="code-fn">WalletContract</span>({ account, key, teeKeyHash });
 
-<span class="code-comment">// Cross-chain swap via NEAR Intents</span>
-wallet::<span class="code-fn">swap</span>(
-    <span class="code-string">"nep141:wrap.near"</span>,
-    <span class="code-string">"nep141:usdc.near"</span>,
-    amount, <span class="code-string">""</span>
-)?;
-
-<span class="code-comment">// Withdraw to Ethereum</span>
-wallet::<span class="code-fn">withdraw</span>(
-    <span class="code-string">"ethereum"</span>, <span class="code-string">"0xBob..."</span>,
-    <span class="code-string">"1000000"</span>, <span class="code-string">"erc20:USDC"</span>
-)?;</code></pre>
+<span class="code-comment">// Pay 1 NEAR. The policy engine signs only within</span>
+<span class="code-comment">// your rules; the agent signs last; the contract</span>
+<span class="code-comment">// checks both signatures on chain.</span>
+<span class="code-keyword">await</span> wallet.<span class="code-fn">run</span>(<span class="code-string">'pay-1'</span>, {
+  kind: <span class="code-string">'transfer'</span>,
+  to: <span class="code-string">'bob.near'</span>,
+  amount: <span class="code-string">'1000000000000000000000000'</span>,
+});</code></pre>
           </div>
         </div>
       </div>
 
-      <!-- Policy Engine -->
+      <!-- Your rules -->
       <div class="policy-grid fade-in">
         <div class="policy-card glass-card">
           <h4>Spending Limits</h4>
-          <p>Per-transaction, hourly, daily, and monthly caps across all tokens. Per-transaction caps are enforced inside the enclave.</p>
+          <p>Per-transaction, hourly, daily and monthly caps for each token. Above them the policy engine does not sign.</p>
         </div>
         <div class="policy-card glass-card">
-          <h4>Address Whitelist</h4>
-          <p>Restrict which addresses the agent can send to. Whitelist or blacklist mode &mdash; enforced in hardware, not in application code.</p>
+          <h4>Allowed Recipients</h4>
+          <p>Only these addresses, or any but these. A payment to anyone else never gets its second signature.</p>
         </div>
         <div class="policy-card glass-card">
-          <h4>Multisig Approvals</h4>
-          <p>Transactions above a threshold require 2-of-3 human approval via NEAR wallet signatures. TEE holds the transaction until the threshold is met.</p>
+          <h4>Approvals</h4>
+          <p>Payments above an amount wait for your approvers, M of N, who sign in their own wallets.</p>
         </div>
         <div class="policy-card glass-card">
-          <h4>Emergency Freeze</h4>
-          <p>Owner calls <code>freeze_wallet()</code> directly on-chain. Takes effect in seconds. No API, no coordinator &mdash; works even if infrastructure is compromised.</p>
+          <h4>Freeze and Lock</h4>
+          <p>One transaction stops new moves. A lock makes every change to the rules wait for your approvers, so a stolen owner key can't rewrite them.</p>
         </div>
       </div>
 
-      <!-- Trust table -->
-      <div class="custody-trust fade-in">
-        <div class="custody-trust-row custody-trust-header">
-          <span></span>
-          <span>Sign Transactions</span>
-          <span>Set Policy</span>
-          <span>Freeze Wallet</span>
-          <span>Read Private Keys</span>
+      <!-- What it gives you -->
+      <div class="policy-grid fade-in" style="margin-top: 1.5rem;">
+        <div class="policy-card glass-card">
+          <h4>Post-Quantum Signatures</h4>
+          <p>Every move needs the agent's ML-DSA-65 signature, the scheme NIST standardised as FIPS 204.</p>
         </div>
-        <div class="custody-trust-row">
-          <span class="custody-role">Agent (code)</span>
-          <span class="check-mark">Via TEE, within policy</span>
-          <span class="x-mark">No</span>
-          <span class="x-mark">No</span>
-          <span class="x-mark">No</span>
+        <div class="policy-card glass-card">
+          <h4>A Fooled Agent Stays Inside</h4>
+          <p>Whatever the agent is talked into, the second signature comes only for what your policy allows.</p>
         </div>
-        <div class="custody-trust-row">
-          <span class="custody-role">Owner (human)</span>
-          <span class="x-mark">No</span>
-          <span class="check-mark">Yes (on-chain)</span>
-          <span class="check-mark">Yes (on-chain)</span>
-          <span class="x-mark">No</span>
+        <div class="policy-card glass-card">
+          <h4>The Engine Can't Act Alone</h4>
+          <p>OutLayer's policy engine gives one signature of two. Without the agent's, nothing leaves the wallet contract.</p>
         </div>
-        <div class="custody-trust-row">
-          <span class="custody-role">TEE (hardware)</span>
-          <span class="check-mark">After policy check</span>
-          <span class="x-mark">No</span>
-          <span class="x-mark">No</span>
-          <span style="color: var(--yellow);">Derived, never exported</span>
+        <div class="policy-card glass-card">
+          <h4>Leave With Both Keys</h4>
+          <p>An on-chain exit hands you both keys: sign for both sides yourself, with no OutLayer service in the way.</p>
         </div>
-        <div class="custody-trust-row">
-          <span class="custody-role">Operator (infra)</span>
-          <span class="x-mark">No</span>
-          <span class="x-mark">No</span>
-          <span class="x-mark">No</span>
-          <span class="x-mark">No</span>
-        </div>
+      </div>
+
+      <div class="hero-cta fade-in" style="margin-top: 2.5rem;">
+        <a href="https://app.outlayer.ai/docs/on-chain-custody" target="_blank" rel="noopener" class="btn btn-glass">How on-chain custody works</a>
       </div>
     </div>
   </section>
