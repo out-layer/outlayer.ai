@@ -64,6 +64,7 @@
       </a>
       <div class="nav-links">
         <a href="https://app.outlayer.ai" target="_blank" rel="noopener">Dashboard</a>
+        <a href="/custody">Custody</a>
         <a href="/platform">Platform</a>
         <a href="/products">Products</a>
         <a href="/intents">Intents</a>
@@ -164,8 +165,51 @@
     <div class="hero-glow"></div>
   </section>
 
+  <!-- ==================== ON-CHAIN CUSTODY ==================== -->
+  <section class="section section-dark" id="custody">
+    <div class="container">
+      <div class="section-header fade-in">
+        <span class="section-tag">On-Chain Custody</span>
+        <h2>Post-Quantum Custody<br><span class="gradient-text">for AI Agents.</span></h2>
+        <p class="section-subtitle">Your agent signs with post-quantum keys, but they are not the wallet's keys. The money and your policy live on chain, and the money moves only when the agent and OutLayer's policy engine sign together.</p>
+      </div>
+
+      <style>.oc3{grid-template-columns:repeat(3,1fr)} .oc3 .cx-card:last-child:nth-child(odd){grid-column:auto} @media (max-width:900px){.oc3{grid-template-columns:1fr}}</style>
+      <div class="cx-grid oc3">
+        <div class="cx-card glass-card fade-in" style="--accent: #00ff88;">
+          <div class="cx-card-head"><h4>Post-quantum agent keys</h4><span class="cx-kind">ML-DSA-65 &middot; FIPS 204</span></div>
+          <p class="cx-does">Every move needs the agent's ML-DSA-65 signature, the scheme NIST standardised for the post-quantum era.</p>
+        </div>
+        <div class="cx-card glass-card fade-in" style="--accent: #ff6b35;">
+          <div class="cx-card-head"><h4>An attacker has to break both</h4><span class="cx-kind">Agent + policy engine</span></div>
+          <p class="cx-does">Neither the agent nor the policy engine can move the money alone. A fooled agent gets only what your policy allows.</p>
+        </div>
+        <div class="cx-card glass-card fade-in" style="--accent: #fbbf24;">
+          <div class="cx-card-head"><h4>The agent's key is not the wallet's key</h4><span class="cx-kind">One signature of two</span></div>
+          <p class="cx-does">On its own it can't move a cent. Leaked? Freeze with one transaction and move the funds to a new agent.</p>
+        </div>
+      </div>
+
+      <div class="skill-url-block fade-in" style="max-width: 760px; margin: 2.5rem auto 0;">
+        <div class="skill-url-inner">
+          <code class="skill-url-text">https://skills.outlayer.ai/agent-custody/references/on-chain-custody.md</code>
+          <button class="skill-url-copy" onclick="navigator.clipboard.writeText('https://skills.outlayer.ai/agent-custody/references/on-chain-custody.md').then(()=>{this.textContent='Copied';setTimeout(()=>this.textContent='Copy',2000)})">Copy</button>
+        </div>
+        <p class="skill-url-hint">Give this skill to your agent: Claude, Cursor or your own</p>
+      </div>
+
+      <div class="cta-buttons fade-in" style="justify-content: center; margin-top: 2.5rem;">
+        <a href="/custody" class="btn btn-primary btn-lg">
+          Learn more
+          <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </a>
+        <a href="https://app.outlayer.ai/docs/on-chain-custody" target="_blank" rel="noopener" class="btn btn-glass btn-lg">Read the docs</a>
+      </div>
+    </div>
+  </section>
+
   <!-- ==================== THE PROBLEM ==================== -->
-  <section class="section section-dark" id="problem">
+  <section class="section" id="problem">
     <div class="container">
       <div class="section-header fade-in">
         <span class="section-tag">The Problem</span>
@@ -196,7 +240,7 @@
   </section>
 
   <!-- ==================== THE SOLUTION ==================== -->
-  <section class="section" id="solution">
+  <section class="section section-dark" id="solution">
     <div class="container">
       <div class="section-header fade-in">
         <span class="section-tag">The Solution</span>
@@ -226,7 +270,7 @@
   </section>
 
   <!-- ==================== HOW THE KEYS WORK ==================== -->
-  <section class="section section-dark" id="keys">
+  <section class="section" id="keys">
     <div class="container">
       <div class="section-header fade-in">
         <span class="section-tag">How the Keys Work</span>
@@ -289,98 +333,6 @@
     </div>
   </section>
 
-  <!-- ==================== AGENT CUSTODY ==================== -->
-  <section class="section" id="custody">
-    <div class="container">
-      <div class="section-header fade-in">
-        <span class="section-tag">Agent Custody</span>
-        <h2>Your Agent Spends What You Allow.<br><span class="gradient-text">It Takes Two Keys to Move a Coin.</span></h2>
-        <p class="section-subtitle">The agent's money sits in a wallet contract on NEAR. Every move needs two signatures: the agent's own post-quantum key, and OutLayer's policy engine, which signs only what your rules allow. Neither can move the money alone.</p>
-      </div>
-
-      <div class="sc-layout fade-in">
-        <div class="sc-text">
-          <h3 style="font-size: 1.375rem; font-weight: 800; margin-bottom: 1rem;">Two Signatures, Checked On Chain</h3>
-          <p>
-            The agent asks for a payment. The policy engine checks it against your rules and signs only if they allow it.
-            The agent checks the request and signs last. The wallet contract executes the move only with both signatures.
-          </p>
-          <p>
-            A fooled agent, a prompt injection or a stolen agent key reaches <strong>what your policy allows, no more</strong>.
-            The policy engine alone moves nothing.
-          </p>
-        </div>
-        <div class="sc-code">
-          <div class="code-block">
-            <div class="code-header">
-              <span class="code-dot" style="background:#ff5f57"></span>
-              <span class="code-dot" style="background:#febc2e"></span>
-              <span class="code-dot" style="background:#28c840"></span>
-              <span class="code-title">agent.ts</span>
-            </div>
-            <pre><code><span class="code-keyword">import</span> { WalletContract } <span class="code-keyword">from</span> <span class="code-string">'@outlayer/sdk'</span>;
-
-<span class="code-comment">// The agent's own ML-DSA-65 key, kept by the agent</span>
-<span class="code-keyword">const</span> wallet = <span class="code-keyword">new</span> <span class="code-fn">WalletContract</span>({ account, key, teeKeyHash });
-
-<span class="code-comment">// Pay 1 NEAR. The policy engine signs only within</span>
-<span class="code-comment">// your rules; the agent signs last; the contract</span>
-<span class="code-comment">// checks both signatures on chain.</span>
-<span class="code-keyword">await</span> wallet.<span class="code-fn">run</span>(<span class="code-string">'pay-1'</span>, {
-  kind: <span class="code-string">'transfer'</span>,
-  to: <span class="code-string">'bob.near'</span>,
-  amount: <span class="code-string">'1000000000000000000000000'</span>,
-});</code></pre>
-          </div>
-        </div>
-      </div>
-
-      <!-- Your rules -->
-      <div class="policy-grid fade-in">
-        <div class="policy-card glass-card">
-          <h4>Spending Limits</h4>
-          <p>Per-transaction, hourly, daily and monthly caps for each token. Above them the policy engine does not sign.</p>
-        </div>
-        <div class="policy-card glass-card">
-          <h4>Allowed Recipients</h4>
-          <p>Only these addresses, or any but these. A payment to anyone else never gets its second signature.</p>
-        </div>
-        <div class="policy-card glass-card">
-          <h4>Approvals</h4>
-          <p>Payments above an amount wait for your approvers, M of N, who sign in their own wallets.</p>
-        </div>
-        <div class="policy-card glass-card">
-          <h4>Freeze and Lock</h4>
-          <p>One transaction stops new moves. A lock makes every change to the rules wait for your approvers, so a stolen owner key can't rewrite them.</p>
-        </div>
-      </div>
-
-      <!-- What it gives you -->
-      <div class="policy-grid fade-in" style="margin-top: 1.5rem;">
-        <div class="policy-card glass-card">
-          <h4>Post-Quantum Signatures</h4>
-          <p>Every move needs the agent's ML-DSA-65 signature, the scheme NIST standardised as FIPS 204.</p>
-        </div>
-        <div class="policy-card glass-card">
-          <h4>A Fooled Agent Stays Inside</h4>
-          <p>Whatever the agent is talked into, the second signature comes only for what your policy allows.</p>
-        </div>
-        <div class="policy-card glass-card">
-          <h4>The Engine Can't Act Alone</h4>
-          <p>OutLayer's policy engine gives one signature of two. Without the agent's, nothing leaves the wallet contract.</p>
-        </div>
-        <div class="policy-card glass-card">
-          <h4>Leave With Both Keys</h4>
-          <p>An on-chain exit hands you both keys: sign for both sides yourself, with no OutLayer service in the way.</p>
-        </div>
-      </div>
-
-      <div class="hero-cta fade-in" style="margin-top: 2.5rem;">
-        <a href="https://app.outlayer.ai/docs/on-chain-custody" target="_blank" rel="noopener" class="btn btn-glass">How on-chain custody works</a>
-      </div>
-    </div>
-  </section>
-
   <!-- ==================== CONNECTORS ==================== -->
   <section class="section section-dark" id="connectors">
     <div class="container">
@@ -416,7 +368,7 @@
     <div class="container">
       <div class="section-header fade-in">
         <span class="section-tag">Why OutLayer</span>
-        <h2>TEE Providers Sell Secure Compute.<br><span class="gradient-text">OutLayer Gives It a Job.</span></h2>
+        <h2>Agents Can Be Fooled.<br><span class="gradient-text">Their Money Can't Be.</span></h2>
       </div>
 
       <div class="features-grid">
@@ -603,10 +555,10 @@ outlayer run alice.near/my-agent <span class="code-string">'{"command": "hello"}
 
   <!-- Floating section nav (homepage only) -->
   <nav class="section-dots" id="section-dots">
+    <a href="#custody" class="section-dot" data-section="custody"><span class="dot-label">On-Chain Custody</span></a>
     <a href="#problem" class="section-dot" data-section="problem"><span class="dot-label">The Problem</span></a>
     <a href="#solution" class="section-dot" data-section="solution"><span class="dot-label">The Solution</span></a>
     <a href="#keys" class="section-dot" data-section="keys"><span class="dot-label">How the Keys Work</span></a>
-    <a href="#custody" class="section-dot" data-section="custody"><span class="dot-label">Agent Custody</span></a>
     <a href="#connectors" class="section-dot" data-section="connectors"><span class="dot-label">Connectors</span></a>
     <a href="#why" class="section-dot" data-section="why"><span class="dot-label">Why OutLayer</span></a>
     <a href="#production" class="section-dot" data-section="production"><span class="dot-label">OutLayer Today</span></a>

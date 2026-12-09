@@ -1,0 +1,448 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Post-quantum on-chain custody for AI agents — OutLayer</title>
+  <meta name="description" content="Your agent signs with post-quantum keys, but not the wallet's keys. The money moves only when the agent and OutLayer's policy engine sign together: an attacker has to break both.">
+  <link rel="icon" type="image/png" href="outlayer.png">
+  <link rel="canonical" href="https://outlayer.ai/custody">
+  <link rel="apple-touch-icon" href="/outlayer.png">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="OutLayer">
+  <meta property="og:url" content="https://outlayer.ai/custody">
+  <meta property="og:title" content="Post-quantum on-chain custody for AI agents — OutLayer">
+  <meta property="og:description" content="Your agent signs with post-quantum keys, but not the wallet's keys. The money moves only when the agent and OutLayer's policy engine sign together: an attacker has to break both.">
+  <meta property="og:image" content="https://outlayer.ai/og-image.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="OutLayer — post-quantum on-chain custody for AI agents">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:site" content="@out_layer">
+  <meta name="twitter:title" content="Post-quantum on-chain custody for AI agents — OutLayer">
+  <meta name="twitter:description" content="Your agent signs with post-quantum keys, but not the wallet's keys. The money moves only when the agent and OutLayer's policy engine sign together: an attacker has to break both.">
+  <meta name="twitter:image" content="https://outlayer.ai/og-image.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <style>
+    /* Page-local styles for /custody; everything else comes from styles.css */
+    .oc-hero-cards { margin: 0 auto 2.5rem; text-align: left; }
+    .oc3{grid-template-columns:repeat(3,1fr)} .oc3 .cx-card:last-child:nth-child(odd){grid-column:auto} @media (max-width:900px){.oc3{grid-template-columns:1fr}}
+    .oc-hero-cards .cx-card p { color: var(--text-muted); font-size: 0.9375rem; line-height: 1.6; }
+    .oc-hero-cards .cx-card-head { margin-bottom: 0.75rem; }
+    .oc-note {
+      max-width: 760px;
+      margin: 0 auto;
+      font-size: 0.9375rem;
+      line-height: 1.65;
+      color: var(--text-muted);
+      text-align: center;
+    }
+    .oc-note strong { color: var(--text); font-weight: 600; }
+    .oc-table-wrap { max-width: 980px; margin: 0 auto; overflow-x: auto; }
+    .oc-table {
+      width: 100%;
+      border-collapse: collapse;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      overflow: hidden;
+      font-size: 0.9375rem;
+    }
+    .oc-table th, .oc-table td {
+      text-align: left;
+      vertical-align: top;
+      padding: 0.95rem 1.25rem;
+      border-bottom: 1px solid var(--border);
+      line-height: 1.55;
+    }
+    .oc-table tr:last-child td { border-bottom: none; }
+    .oc-table th {
+      background: rgba(255, 255, 255, 0.02);
+      font-size: 0.6875rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--text-dim);
+    }
+    .oc-table td { color: var(--text-muted); }
+    .oc-table td:first-child { color: var(--text); font-weight: 600; }
+    .oc-no { color: var(--green) !important; font-weight: 600; white-space: nowrap; }
+    .oc-lim { color: var(--yellow) !important; font-weight: 600; }
+    .oc-yes { color: var(--orange) !important; font-weight: 600; }
+    .oc-prose { max-width: 760px; margin: 0 auto; }
+    .oc-prose p { color: var(--text-muted); line-height: 1.7; margin-bottom: 1rem; font-size: 1rem; }
+    .oc-prose p strong { color: var(--text); font-weight: 600; }
+    .oc-prose h4 { font-size: 1.125rem; font-weight: 700; margin: 2rem 0 0.75rem; }
+    .oc-list { list-style: none; display: flex; flex-direction: column; gap: 0.6rem; margin-bottom: 1rem; }
+    .oc-list li {
+      position: relative;
+      padding-left: 1.1rem;
+      color: var(--text-muted);
+      line-height: 1.6;
+    }
+    .oc-list li::before {
+      content: '';
+      position: absolute;
+      left: 0;
+      top: 0.65em;
+      width: 5px;
+      height: 5px;
+      border-radius: 50%;
+      background: var(--green);
+    }
+    .oc-list li strong { color: var(--text); font-weight: 600; }
+    .oc-prose a, .oc-note a { color: var(--green); text-decoration: none; font-weight: 500; }
+    .oc-prose a:hover, .oc-note a:hover { text-decoration: underline; }
+    .oc-links { display: flex; flex-wrap: wrap; gap: 0.75rem; margin-top: 1.5rem; }
+    .oc-links .btn { font-size: 0.875rem; }
+    @media (max-width: 768px) {
+      .oc-table { font-size: 0.8125rem; }
+      .oc-table th, .oc-table td { padding: 0.75rem 0.75rem; }
+      .oc-stack thead { display: none; }
+      .oc-stack tr { display: block; border-bottom: 1px solid var(--border); padding: 0.5rem 0; }
+      .oc-stack tr:last-child { border-bottom: none; }
+      .oc-stack td { display: block; border: none; padding: 0.3rem 0.9rem; }
+      .oc-stack td[data-l]::before {
+        content: attr(data-l);
+        display: block;
+        font-size: 0.6875rem;
+        font-weight: 600;
+        text-transform: uppercase;
+        letter-spacing: 0.05em;
+        color: var(--text-dim);
+      }
+    }
+  </style>
+  <!-- Google Analytics (GA4) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-TJ8BF2YLT8"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-TJ8BF2YLT8');
+  </script>
+</head>
+<body>
+  <canvas id="bg-canvas"></canvas>
+  <div class="grain-overlay"></div>
+
+  <!-- Navigation -->
+  <nav class="nav" id="nav">
+    <div class="nav-inner">
+      <a href="/" class="nav-logo">
+        <img src="logo-straight-line2d.png" alt="OutLayer" height="24">
+      </a>
+      <div class="nav-links">
+        <a href="https://app.outlayer.ai" target="_blank" rel="noopener">Dashboard</a>
+        <a href="/custody" class="active">Custody</a>
+        <a href="/platform">Platform</a>
+        <a href="/products">Products</a>
+        <a href="/intents">Intents</a>
+        <a href="/connectors">Connectors</a>
+        <a href="https://app.outlayer.ai/docs/getting-started" target="_blank" rel="noopener">Docs</a>
+        <a href="https://github.com/out-layer/outlayer" target="_blank" rel="noopener" class="nav-icon" aria-label="GitHub">
+          <svg width="20" height="20" fill="currentColor" viewBox="0 0 24 24"><path fill-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.531 1.032 1.531 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z" clip-rule="evenodd"/></svg>
+        </a>
+        <a href="https://x.com/out_layer" target="_blank" rel="noopener" class="nav-icon" aria-label="Twitter">
+          <svg width="18" height="18" fill="currentColor" viewBox="0 0 24 24"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
+        </a>
+      </div>
+      <button class="nav-mobile-toggle" id="mobile-toggle" aria-label="Menu">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- ==================== HERO ==================== -->
+  <section class="hero" style="min-height: auto; padding: 10rem 1.5rem 4rem;">
+    <div class="hero-content cx-hero">
+      <div class="hero-badge fade-in">
+        <span class="badge-dot"></span>
+        Live on Mainnet &middot; On-Chain Custody
+      </div>
+      <h1 class="hero-title fade-in">
+        <span class="hero-line-1">Post-quantum custody</span>
+        <span class="hero-line-2"><span class="gradient-text">for AI agents.</span></span>
+      </h1>
+      <p class="hero-subtitle fade-in">
+        Your agent signs with post-quantum keys, but they are not the wallet's keys. The money and your policy
+        live on chain, and the money moves only when the agent and OutLayer's policy engine sign together.
+      </p>
+
+      <div class="cx-grid oc-hero-cards oc3">
+        <div class="cx-card glass-card fade-in" style="--accent: #00ff88;">
+          <div class="cx-card-head"><h4>Post-quantum agent keys</h4><span class="cx-kind">ML-DSA-65 &middot; FIPS 204</span></div>
+          <p>Every move needs the agent's ML-DSA-65 signature, the scheme NIST standardised for the post-quantum era.</p>
+        </div>
+        <div class="cx-card glass-card fade-in" style="--accent: #ff6b35;">
+          <div class="cx-card-head"><h4>An attacker has to break both</h4><span class="cx-kind">Agent + policy engine</span></div>
+          <p>Neither the agent nor the policy engine can move the money alone. A fooled agent gets only what your policy allows.</p>
+        </div>
+        <div class="cx-card glass-card fade-in" style="--accent: #fbbf24;">
+          <div class="cx-card-head"><h4>The agent's key is not the wallet's key</h4><span class="cx-kind">One signature of two</span></div>
+          <p>On its own it can't move a cent. Leaked? Freeze with one transaction and move the funds to a new agent.</p>
+        </div>
+      </div>
+
+      <div class="skill-url-block fade-in" style="max-width: 860px; margin: 0 auto 2rem;">
+        <div class="skill-url-inner">
+          <code class="skill-url-text" id="agent-prompt">Set up OutLayer on-chain custody for your wallet: https://skills.outlayer.ai/agent-custody/references/on-chain-custody.md</code>
+          <button class="skill-url-copy" onclick="navigator.clipboard.writeText(document.getElementById('agent-prompt').textContent).then(()=>{this.textContent='Copied!';setTimeout(()=>this.textContent='Copy',2000)})">Copy</button>
+        </div>
+        <p class="skill-url-hint">Paste it to your agent: it sets up its wallet and sends you the links to sign</p>
+      </div>
+
+      <div class="cta-buttons fade-in">
+        <a href="#how" class="btn btn-primary btn-lg">
+          How it works
+          <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </a>
+        <a href="https://app.outlayer.ai/docs/on-chain-custody" target="_blank" rel="noopener" class="btn btn-glass btn-lg">Read the docs</a>
+      </div>
+    </div>
+    <div class="hero-glow"></div>
+  </section>
+
+  <!-- ==================== HOW IT WORKS ==================== -->
+  <section class="section section-dark" id="how">
+    <div class="container">
+      <div class="section-header fade-in">
+        <span class="section-tag">How It Works</span>
+        <h2>The Agent Asks.<br><span class="gradient-text">Your Policy Decides.</span></h2>
+        <p class="section-subtitle">The money sits in a wallet contract that moves it only with both signatures.</p>
+      </div>
+
+      <div class="steps-grid">
+        <div class="step-card fade-in">
+          <div class="step-number">01</div>
+          <div class="step-content">
+            <h4>The agent asks</h4>
+            <p>It signs a request: pay this amount to that address.</p>
+          </div>
+        </div>
+        <div class="step-card fade-in">
+          <div class="step-number">02</div>
+          <div class="step-content">
+            <h4>The policy engine checks</h4>
+            <p>It reads your policy from the chain and signs only what the policy allows.</p>
+          </div>
+        </div>
+        <div class="step-card fade-in">
+          <div class="step-number">03</div>
+          <div class="step-content">
+            <h4>The agent signs</h4>
+            <p>It checks the payment is exactly what it asked for, then adds its signature.</p>
+          </div>
+        </div>
+        <div class="step-card fade-in">
+          <div class="step-number">04</div>
+          <div class="step-content">
+            <h4>The money moves</h4>
+            <p>The wallet contract checks both signatures on chain, then executes.</p>
+          </div>
+        </div>
+      </div>
+      <p class="cx-punch fade-in">One move. Two signatures. <span class="gradient-text">Checked on chain.</span></p>
+    </div>
+  </section>
+
+  <!-- ==================== YOUR RULES ==================== -->
+  <section class="section" id="rules">
+    <div class="container">
+      <div class="section-header fade-in">
+        <span class="section-tag">Your Rules</span>
+        <h2>The Policy Is Yours.<br><span class="gradient-text">It Lives on Chain.</span></h2>
+        <p class="section-subtitle">You set it from your own wallet. The policy engine checks it before every signature.</p>
+      </div>
+
+      <div class="features-grid">
+        <div class="feature-card glass-card fade-in">
+          <h4>What It May Do</h4>
+          <p>Transfers, contract calls, swaps, withdrawals to other chains: only the kinds you allow.</p>
+        </div>
+        <div class="feature-card glass-card fade-in">
+          <h4>Limits</h4>
+          <p>Per transaction, per hour, per day and per month, for each token.</p>
+        </div>
+        <div class="feature-card glass-card fade-in">
+          <h4>Recipients</h4>
+          <p>Allow only the addresses you list, or block the ones you don't trust.</p>
+        </div>
+        <div class="feature-card glass-card fade-in">
+          <h4>Approvers</h4>
+          <p>Payments above an amount wait for your approvers to sign.</p>
+        </div>
+        <div class="feature-card glass-card fade-in">
+          <h4>Freeze</h4>
+          <p>One transaction from your wallet stops new moves.</p>
+        </div>
+        <div class="feature-card glass-card fade-in">
+          <h4>Lock</h4>
+          <p>Changing the rules needs your approvers, so a stolen owner key can't rewrite them.</p>
+        </div>
+      </div>
+
+      <p class="oc-note fade-in" style="margin-top: 2.5rem;"><strong>Set your policy before you fund the wallet.</strong></p>
+    </div>
+  </section>
+
+  <!-- ==================== WHAT A BREAK-IN REACHES ==================== -->
+  <section class="section section-dark" id="break-ins">
+    <div class="container">
+      <div class="section-header fade-in">
+        <span class="section-tag">If Something Is Broken Into</span>
+        <h2>What a Break-In<br><span class="gradient-text">Actually Reaches.</span></h2>
+        <p class="section-subtitle">Security pages usually say what can't happen. Here is what can.</p>
+      </div>
+
+      <div class="oc-table-wrap fade-in">
+        <table class="oc-table oc-stack">
+          <thead>
+            <tr><th>Broken into</th><th>Can money leave the wallet?</th></tr>
+          </thead>
+          <tbody>
+            <tr><td data-l="Broken into">A fooled agent, or a stolen agent key</td><td data-l="Can money leave?" class="oc-lim">Only what your policy allows</td></tr>
+            <tr><td data-l="Broken into">OutLayer's policy engine, on its own</td><td data-l="Can money leave?" class="oc-no">No</td></tr>
+            <tr><td data-l="Broken into">OutLayer's servers</td><td data-l="Can money leave?" class="oc-no">No</td></tr>
+            <tr><td data-l="Broken into">Your owner key, with the policy locked</td><td data-l="Can money leave?" class="oc-lim">Only what your policy allows</td></tr>
+            <tr><td data-l="Broken into">Your owner key, with no lock</td><td data-l="Can money leave?" class="oc-yes">Yes: lock your policy</td></tr>
+            <tr><td data-l="Broken into">The agent and the policy engine, both</td><td data-l="Can money leave?" class="oc-yes">Yes</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== POST-QUANTUM ==================== -->
+  <section class="section" id="post-quantum">
+    <div class="container">
+      <div class="section-header fade-in">
+        <span class="section-tag">Post-Quantum</span>
+        <h2>Post-Quantum<br><span class="gradient-text">Where It Counts.</span></h2>
+        <p class="section-subtitle">Most wallets sign with elliptic curves, which a large enough quantum computer can break.</p>
+      </div>
+
+      <div class="oc-prose fade-in">
+        <p>Every move out of the agent's wallet needs the agent's signature with <strong>ML-DSA-65</strong>, the lattice-based scheme NIST standardised as <strong>FIPS 204</strong>. A quantum computer that breaks the policy engine's key still doesn't get the agent's signature.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== LEAVING ==================== -->
+  <section class="section section-dark" id="exit">
+    <div class="container">
+      <div class="section-header fade-in">
+        <span class="section-tag">Leaving</span>
+        <h2>Leave With Both Keys.<br><span class="gradient-text">No Permission Needed.</span></h2>
+        <p class="section-subtitle">Start an exit on chain from your own wallet. After the waiting window you hold both keys and move the money yourself, with no OutLayer service involved.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== START ==================== -->
+  <section class="section" id="start">
+    <div class="container">
+      <div class="section-header fade-in">
+        <span class="section-tag">Start</span>
+        <h2>Give Your Agent Money.<br><span class="gradient-text">It Can't Move It Alone.</span></h2>
+        <p class="section-subtitle">Share one URL with your agent. You sign in your own wallet; nothing to deploy.</p>
+      </div>
+
+      <div class="skill-url-block fade-in" style="max-width: 760px; margin: 0 auto 2.5rem;">
+        <div class="skill-url-inner">
+          <code class="skill-url-text" id="skill-url">Set up OutLayer on-chain custody for your wallet: https://skills.outlayer.ai/agent-custody/references/on-chain-custody.md</code>
+          <button class="skill-url-copy" id="copy-skill-btn" onclick="copySkillUrl()">Copy</button>
+        </div>
+        <p class="skill-url-hint">Paste it to your agent: Claude, Cursor or your own</p>
+      </div>
+
+      <ol class="cx-start fade-in">
+        <li><strong>Your agent sends you a setup link.</strong></li>
+        <li><strong>You sign in your own wallet.</strong> The agent gets its key.</li>
+        <li><strong>You set your policy</strong>, then fund the wallet.</li>
+      </ol>
+
+      <div class="cta-buttons fade-in" style="justify-content: center;">
+        <a href="https://app.outlayer.ai/docs/on-chain-custody" target="_blank" rel="noopener" class="btn btn-primary btn-lg">
+          Read the docs
+          <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </a>
+        <a href="https://skills.outlayer.ai/agent-custody/references/on-chain-custody.md" target="_blank" rel="noopener" class="btn btn-glass btn-lg">Open the skill</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== THREAT MODEL ==================== -->
+  <section class="section section-dark" id="threat-model">
+    <div class="container">
+      <div class="section-header fade-in">
+        <span class="section-tag">Threat Model</span>
+        <h2>Every Failure,<br><span class="gradient-text">Written Down.</span></h2>
+        <p class="section-subtitle">What each failure reaches, what it costs an attacker, and what you can do about it. The threat model and the design are public.</p>
+      </div>
+
+      <div class="oc-prose fade-in">
+        <div class="oc-links">
+          <a href="https://github.com/out-layer/outlayer/blob/main/docs/ON_CHAIN_CUSTODY_THREAT_MODEL.md" target="_blank" rel="noopener" class="btn btn-glass">Read the threat model</a>
+          <a href="https://github.com/out-layer/outlayer/blob/main/docs/ON_CHAIN_CUSTODY_DESIGN.md" target="_blank" rel="noopener" class="btn btn-glass">Read the design</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== FOOTER ==================== -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-inner">
+        <div class="footer-brand">
+          <img src="symbol2d.png" alt="OutLayer" height="28">
+          <p>A secure transaction layer for AI agents.<br>Keys issued by the NEAR MPC network.</p>
+        </div>
+        <div class="footer-links">
+          <div class="footer-col">
+            <h5>Product</h5>
+            <a href="https://app.outlayer.ai/docs/on-chain-custody" target="_blank">On-Chain Custody Docs</a>
+            <a href="https://app.outlayer.ai/docs/getting-started" target="_blank">Documentation</a>
+            <a href="/platform">Platform</a>
+            <a href="/products">Products</a>
+          </div>
+          <div class="footer-col">
+            <h5>Developers</h5>
+            <a href="https://github.com/out-layer/outlayer" target="_blank">GitHub</a>
+            <a href="https://github.com/out-layer/outlayer/blob/main/docs/ON_CHAIN_CUSTODY_THREAT_MODEL.md" target="_blank">Threat Model</a>
+            <a href="https://app.outlayer.ai/docs/https-api" target="_blank">API Reference</a>
+          </div>
+          <div class="footer-col">
+            <h5>Community</h5>
+            <a href="https://x.com/out_layer" target="_blank">Twitter / X</a>
+            <a href="https://t.me/out_layer" target="_blank">Telegram</a>
+            <a href="https://github.com/out-layer/outlayer" target="_blank">Open Source</a>
+          </div>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>Built on NEAR Protocol</span>
+        <span class="footer-sep">&middot;</span>
+        <span>Powered by Intel TDX</span>
+        <span class="footer-sep">&middot;</span>
+        <span>Secured by NEAR MPC Network</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+  <script>
+    function copySkillUrl() {
+      var url = document.getElementById('skill-url').textContent;
+      navigator.clipboard.writeText(url).then(function() {
+        var btn = document.getElementById('copy-skill-btn');
+        btn.textContent = 'Copied!';
+        setTimeout(function() { btn.textContent = 'Copy'; }, 2000);
+      });
+    }
+  </script>
+</body>
+</html>
